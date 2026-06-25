@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIKTORIA.EXE — AI-стратег | Перестройка бизнеса через AI</title>
+  <title>Сказ о Витьке-Граммофоне</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,1636 +15,1506 @@
     }
 
     :root {
-      --bg: #0D0D0D;
-      --gold: #C9A84C;
-      --gold-glow: rgba(201, 168, 76, 0.15);
-      --gold-subtle: rgba(201, 168, 76, 0.07);
-      --text: #F5F0E8;
-      --text-muted: rgba(245, 240, 232, 0.55);
-      --bordeaux: #6B1E2E;
-      --graphite: #1A1A1A;
+      --paper: #F7F1E6;
+      --paper-dark: #EFE7D5;
+      --paper-deep: #E5D9C0;
+      --ink: #2A1F0E;
+      --ink-light: rgba(42, 31, 14, 0.65);
+      --ink-faint: rgba(42, 31, 14, 0.35);
+      --gold: #B8892A;
+      --gold-light: rgba(184, 137, 42, 0.18);
+      --gold-line: rgba(184, 137, 42, 0.45);
+      --bordeaux: #6E2030;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Space Mono', monospace;
-      line-height: 1.7;
-      overflow-x: hidden;
+      background: #D8CCBA;
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.85;
     }
 
-    /* ── GRAIN OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.6;
-    }
-
-    /* ── LAYOUT HELPERS ── */
-    .container {
-      max-width: 1140px;
+    /* ── PAGE ── */
+    .page {
+      background: var(--paper);
+      max-width: 680px;
       margin: 0 auto;
-      padding: 0 24px;
       position: relative;
-      z-index: 1;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.18), 0 1px 4px rgba(0,0,0,0.12);
     }
 
-    section { position: relative; }
+    .page-inner {
+      padding: 64px 72px;
+      position: relative;
+    }
 
-    /* ── GOLD LINE ── */
-    .gold-line {
-      display: block;
+    /* ── DIVIDERS ── */
+    .page-break {
+      height: 4px;
+      background: var(--paper-deep);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    /* ── GOLD ORNAMENT ── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-line));
+    }
+    .ornament::after {
+      background: linear-gradient(to left, transparent, var(--gold-line));
+    }
+    .ornament-sym {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 0.3em;
+    }
+
+    .gold-rule {
       width: 60px;
       height: 1px;
       background: var(--gold);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
-    /* ── SECTION LABEL ── */
-    .section-label {
-      font-family: 'Space Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.25em;
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin-bottom: 1.2em;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    em.inline {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2em;
+      font-weight: 900;
+      line-height: 0.8;
+      padding-right: 10px;
+      padding-top: 6px;
+      color: var(--gold);
+    }
+
+    .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.18em;
+      color: var(--ink);
+      border-left: 3px solid var(--gold);
+      padding: 12px 0 12px 28px;
+      margin: 28px 0;
+      line-height: 1.6;
+    }
+
+    .scene {
+      background: var(--paper-dark);
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+      padding: 28px 36px;
+      margin: 32px 0;
+      font-style: italic;
+      color: var(--ink);
+    }
+    .scene p {
+      margin-bottom: 0.8em;
+    }
+
+    /* ── PAGE NUMBER ── */
+    .page-num {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--ink-faint);
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gold-line);
+    }
+
+    /* ── CHAPTER MARKER ── */
+    .chapter-label {
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.35em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
 
-    /* ── HEADINGS ── */
-    h1, h2, h3 {
-      font-family: 'Unbounded', sans-serif;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    h1 { font-size: clamp(32px, 5vw, 64px); }
-    h2 { font-size: clamp(24px, 3.5vw, 44px); }
-    h3 { font-size: clamp(18px, 2vw, 22px); }
-
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-block;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-decoration: none;
-      padding: 16px 36px;
-      border: none;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      position: relative;
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: #0D0D0D;
-      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-    }
-    .btn-primary:hover {
-      background: #d9b55c;
-      box-shadow: 0 0 32px rgba(201, 168, 76, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-    }
-    .btn-secondary:hover {
-      background: var(--gold-glow);
-      box-shadow: 0 0 24px rgba(201, 168, 76, 0.2);
-      transform: translateY(-2px);
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
-    }
-
-    /* ══════════════════════════════════════════
-       NAVIGATION
-    ══════════════════════════════════════════ */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 20px 0;
-      transition: background 0.3s;
-    }
-    nav.scrolled {
-      background: rgba(13, 13, 13, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
-    }
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .nav-logo {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--gold);
-      text-decoration: none;
-      letter-spacing: 0.05em;
-    }
-    .nav-logo span { color: var(--text); }
-    .nav-cta {
-      font-size: 12px;
-      padding: 12px 24px;
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 1 — HERO
-    ══════════════════════════════════════════ */
-    #hero {
+    /* ═══════════════════════════════════
+       COVER
+    ═══════════════════════════════════ */
+    #cover {
+      background: linear-gradient(175deg, #1C1208 0%, #2E1D0A 50%, #1A1008 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 120px 0 80px;
+      justify-content: center;
+      position: relative;
       overflow: hidden;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 24px;
-    }
-
-    .hero-title {
-      margin-bottom: 28px;
-    }
-
-    .hero-title em {
-      font-style: normal;
-      color: var(--gold);
-    }
-
-    .hero-sub {
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.8;
-      margin-bottom: 40px;
-      max-width: 480px;
-    }
-
-    .hero-tags {
-      margin-top: 32px;
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hero-tags span {
-      border-left: 1px solid var(--gold);
-      padding-left: 10px;
-    }
-    .hero-tags span:first-child { border-left: none; padding-left: 0; }
-
-    /* Photo frame */
-    .hero-photo-wrap {
-      position: relative;
-      display: flex;
-      justify-content: flex-end;
-    }
-    .hero-photo-frame {
-      position: relative;
-      width: 100%;
-      max-width: 460px;
-    }
-    .hero-photo-frame::before {
+    #cover::before {
       content: '';
       position: absolute;
-      top: -16px;
-      right: -16px;
-      width: 60%;
-      height: 60%;
-      border-top: 1px solid var(--gold);
-      border-right: 1px solid var(--gold);
-      z-index: 2;
-    }
-    .hero-photo-frame::after {
-      content: '';
-      position: absolute;
-      bottom: -16px;
-      left: -16px;
-      width: 60%;
-      height: 60%;
-      border-bottom: 1px solid var(--gold);
-      border-left: 1px solid var(--gold);
-      z-index: 2;
-    }
-    .hero-photo {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      display: block;
-      background: var(--graphite);
-      position: relative;
-      z-index: 1;
-    }
-
-    /* Placeholder when no photo */
-    .hero-photo-placeholder {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: linear-gradient(160deg, #1A1A1A 0%, #0D0D0D 100%);
-      border: 1px solid rgba(201,168,76,0.2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-photo-placeholder svg { opacity: 0.3; }
-    .hero-photo-placeholder p {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    /* Decorative glow behind photo */
-    .hero-glow {
-      position: absolute;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
-      right: -50px;
-      top: 50%;
-      transform: translateY(-50%);
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
       pointer-events: none;
     }
 
-    /* ══════════════════════════════════════════
-       BLOCK 2 — PROBLEM
-    ══════════════════════════════════════════ */
-    #problem {
-      padding: 100px 0;
-      background: var(--graphite);
-    }
-    #problem::before {
+    #cover::after {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      inset: 28px;
+      border: 1px solid rgba(184, 137, 42, 0.3);
+      pointer-events: none;
     }
 
-    .problem-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-    .problem-header h2 { max-width: 700px; margin: 0 auto; }
-
-    .problem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      margin-bottom: 64px;
-    }
-
-    .problem-card {
-      background: var(--bg);
-      border: 1px solid rgba(201,168,76,0.15);
-      padding: 32px;
-      position: relative;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-    .problem-card::before {
-      content: '';
+    .cover-corner {
       position: absolute;
-      top: 0; left: 0;
-      width: 40px; height: 3px;
-      background: var(--gold);
-    }
-    .problem-card:hover {
-      border-color: rgba(201,168,76,0.4);
-      box-shadow: 0 0 30px rgba(201,168,76,0.07);
-    }
-    .problem-card h3 {
-      font-size: 16px;
-      margin-bottom: 12px;
-      color: var(--text);
-    }
-    .problem-card p {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    .problem-final {
-      text-align: center;
-      padding: 48px;
-      border: 1px solid rgba(201,168,76,0.25);
-      background: var(--gold-subtle);
-      position: relative;
-    }
-    .problem-final::before,
-    .problem-final::after {
-      content: '';
-      position: absolute;
-      width: 20px; height: 20px;
-    }
-    .problem-final::before {
-      top: -1px; left: -1px;
-      border-top: 2px solid var(--gold);
-      border-left: 2px solid var(--gold);
-    }
-    .problem-final::after {
-      bottom: -1px; right: -1px;
-      border-bottom: 2px solid var(--gold);
-      border-right: 2px solid var(--gold);
-    }
-    .problem-final p {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(16px, 2.5vw, 22px);
-      font-weight: 700;
-      color: var(--gold);
-      line-height: 1.5;
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 3 — DIAGNOSTICS CTA
-    ══════════════════════════════════════════ */
-    #diagnostics {
-      padding: 100px 0;
-    }
-
-    .diagnostics-inner {
-      border: 1px solid var(--gold);
-      padding: 64px;
-      position: relative;
-      background: var(--gold-subtle);
-    }
-    .diagnostics-inner::before,
-    .diagnostics-inner::after {
-      content: '';
-      position: absolute;
-      width: 32px; height: 32px;
-    }
-    .diagnostics-inner::before {
-      top: -2px; left: -2px;
-      border-top: 3px solid var(--gold);
-      border-left: 3px solid var(--gold);
-    }
-    .diagnostics-inner::after {
-      bottom: -2px; right: -2px;
-      border-bottom: 3px solid var(--gold);
-      border-right: 3px solid var(--gold);
-    }
-
-    .diagnostics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .diagnostics-left h2 { margin-bottom: 20px; }
-    .diagnostics-left p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 36px;
-    }
-
-    .check-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14px;
-    }
-    .check-list li::before {
-      content: '✔';
-      color: var(--gold);
-      font-size: 13px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .diagnostics-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 20px;
-    }
-    .diagnostics-right .btn { width: 100%; text-align: center; }
-
-    /* ══════════════════════════════════════════
-       BLOCK 4 — ABOUT
-    ══════════════════════════════════════════ */
-    #about {
-      padding: 100px 0;
-      background: var(--graphite);
-    }
-    #about::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .about-photo-frame {
-      position: relative;
-    }
-    .about-photo-frame::after {
-      content: '';
-      position: absolute;
-      bottom: -20px;
-      right: -20px;
-      width: 70%;
-      height: 70%;
-      border-bottom: 1px solid var(--gold);
-      border-right: 1px solid var(--gold);
-    }
-    .about-photo {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      background: var(--bg);
-    }
-    .about-photo-placeholder {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: var(--bg);
-      border: 1px solid rgba(201,168,76,0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-    }
-
-    .about-content { }
-    .about-content h2 { margin-bottom: 32px; }
-    .about-content p {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      line-height: 1.9;
-    }
-    .about-content p strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .stats-row {
-      display: flex;
-      gap: 40px;
-      margin-top: 48px;
-      padding-top: 40px;
-      border-top: 1px solid rgba(201,168,76,0.15);
-      flex-wrap: wrap;
-    }
-    .stat {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .stat-number {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(28px, 3.5vw, 42px);
-      font-weight: 900;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.1em;
-      max-width: 120px;
-      line-height: 1.5;
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 5 — METHODOLOGY
-    ══════════════════════════════════════════ */
-    #methodology {
-      padding: 100px 0;
-    }
-
-    .method-header {
-      text-align: center;
-      margin-bottom: 72px;
-    }
-    .method-header h2 {
-      color: var(--gold);
-      font-size: clamp(32px, 5vw, 56px);
-      letter-spacing: 0.05em;
-      margin-bottom: 16px;
-    }
-    .method-header p {
-      font-size: 14px;
-      color: var(--text-muted);
-      letter-spacing: 0.1em;
-    }
-
-    .method-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 2px;
-    }
-    .method-step {
-      background: var(--graphite);
-      padding: 36px 24px;
-      text-align: center;
-      border: 1px solid rgba(201,168,76,0.1);
-      transition: background 0.25s, border-color 0.25s;
-      cursor: default;
-      position: relative;
-      overflow: hidden;
-    }
-    .method-step::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.25s;
-    }
-    .method-step:hover {
-      background: var(--gold-subtle);
-      border-color: rgba(201,168,76,0.3);
-    }
-    .method-step:hover::before { transform: scaleX(1); }
-    .step-num {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 0.15em;
-      margin-bottom: 14px;
-      display: block;
-    }
-    .step-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .method-footer {
-      text-align: center;
-      margin-top: 56px;
-      padding: 40px;
-      border: 1px solid rgba(201,168,76,0.15);
-    }
-    .method-footer p {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(14px, 2vw, 18px);
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .method-footer span {
-      font-size: 13px;
-      color: var(--gold);
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 6 — CASE
-    ══════════════════════════════════════════ */
-    #case {
-      padding: 100px 0;
-      background: var(--graphite);
-    }
-    #case::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
-    }
-
-    .case-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .case-card {
-      border: 1px solid rgba(201,168,76,0.25);
-      background: var(--bg);
-      padding: 56px;
-      position: relative;
-    }
-    .case-card::before {
-      content: 'КЕЙС';
-      position: absolute;
-      top: -1px; right: 40px;
-      background: var(--gold);
-      color: #0D0D0D;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.2em;
-      padding: 6px 16px;
-    }
-
-    .case-name {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 40px;
-      color: var(--text);
-    }
-
-    .before-after {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 32px;
-      margin-bottom: 40px;
-    }
-
-    .ba-block {
-      padding: 32px;
-      position: relative;
-    }
-    .ba-before {
-      background: rgba(107, 30, 46, 0.15);
-      border: 1px solid rgba(107,30,46,0.4);
-    }
-    .ba-after {
-      background: rgba(201,168,76,0.07);
-      border: 1px solid rgba(201,168,76,0.3);
-    }
-    .ba-label {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      display: block;
-    }
-    .ba-before .ba-label { color: #a04050; }
-    .ba-after .ba-label { color: var(--gold); }
-    .ba-main {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(22px, 3vw, 32px);
-      font-weight: 900;
-      margin-bottom: 16px;
-      line-height: 1.1;
-    }
-    .ba-before .ba-main { color: #c06070; }
-    .ba-after .ba-main { color: var(--gold); }
-    .ba-items {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .ba-items li {
-      font-size: 13px;
-      color: var(--text-muted);
-      padding-left: 16px;
-      position: relative;
-    }
-    .ba-before .ba-items li::before { content: '—'; position: absolute; left: 0; color: #a04050; }
-    .ba-after .ba-items li::before { content: '+'; position: absolute; left: 0; color: var(--gold); }
-
-    .case-result {
-      text-align: center;
-      padding: 40px;
-      background: var(--gold-subtle);
-      border: 1px solid rgba(201,168,76,0.2);
-      margin-bottom: 32px;
-    }
-    .case-result .result-num {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(20px, 3vw, 28px);
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .case-result p { font-size: 13px; color: var(--text-muted); }
-
-    .case-quote {
-      border-left: 2px solid var(--gold);
-      padding: 24px 32px;
-      font-size: 14px;
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.9;
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 7 — PRICING
-    ══════════════════════════════════════════ */
-    #pricing {
-      padding: 100px 0;
-    }
-
-    .pricing-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-    }
-
-    .pricing-card {
-      background: var(--graphite);
-      border: 1px solid rgba(201,168,76,0.15);
-      padding: 40px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      position: relative;
-      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
-    }
-    .pricing-card:hover {
-      border-color: rgba(201,168,76,0.5);
-      box-shadow: 0 0 40px rgba(201,168,76,0.08);
-      transform: translateY(-4px);
-    }
-    .pricing-card.featured {
-      border-color: var(--gold);
-      background: linear-gradient(160deg, #1e1a10 0%, var(--graphite) 100%);
-    }
-    .pricing-card.featured::before {
-      content: 'ПОПУЛЯРНЫЙ';
-      position: absolute;
-      top: -1px; left: 50%; transform: translateX(-50%);
-      background: var(--gold);
-      color: #0D0D0D;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 9px;
-      font-weight: 900;
-      letter-spacing: 0.2em;
-      padding: 5px 16px;
-      white-space: nowrap;
-    }
-
-    .pricing-tag {
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
-    .pricing-name {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .pricing-price {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 900;
-      color: var(--gold);
-    }
-    .pricing-price small {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
-    .pricing-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.8;
-      flex: 1;
-    }
-    .pricing-card .btn {
-      text-align: center;
-      font-size: 12px;
-      padding: 14px 24px;
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 8 — TESTIMONIALS
-    ══════════════════════════════════════════ */
-    #testimonials {
-      padding: 100px 0;
-      background: var(--graphite);
-    }
-    #testimonials::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
-    }
-
-    .testimonials-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .testimonial-card {
-      background: var(--bg);
-      border: 1px solid rgba(201,168,76,0.1);
-      padding: 40px;
-      position: relative;
-      transition: border-color 0.25s;
-    }
-    .testimonial-card:hover { border-color: rgba(201,168,76,0.3); }
-    .testimonial-card::before {
-      content: '"';
-      position: absolute;
-      top: 20px; left: 36px;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 60px;
-      color: var(--gold);
-      opacity: 0.25;
-      line-height: 1;
-    }
-
-    .testimonial-text {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.9;
-      margin-bottom: 28px;
-      padding-top: 24px;
-    }
-    .testimonial-author {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(201,168,76,0.1);
-    }
-    .author-avatar {
       width: 44px;
       height: 44px;
-      border-radius: 50%;
-      background: var(--graphite);
-      border: 1px solid rgba(201,168,76,0.2);
-      flex-shrink: 0;
-      overflow: hidden;
     }
-    .author-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .author-avatar-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-    .author-name {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .author-niche {
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 0.1em;
-    }
+    .cover-corner--tl { top: 20px; left: 20px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .cover-corner--tr { top: 20px; right: 20px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+    .cover-corner--bl { bottom: 20px; left: 20px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+    .cover-corner--br { bottom: 20px; right: 20px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
 
-    /* ══════════════════════════════════════════
-       BLOCK 9 — FOR WHOM
-    ══════════════════════════════════════════ */
-    #forwhom {
-      padding: 100px 0;
-    }
-
-    .forwhom-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-
-    .forwhom-left h2 { margin-bottom: 16px; }
-    .forwhom-left p {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 40px;
-    }
-
-    .forwhom-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .forwhom-list li {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      padding: 20px 24px;
-      background: var(--graphite);
-      border: 1px solid rgba(201,168,76,0.1);
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .forwhom-list li:hover {
-      border-color: rgba(201,168,76,0.3);
-      background: var(--gold-subtle);
-    }
-    .forwhom-list li::before {
-      content: '✔';
-      color: var(--gold);
-      font-family: monospace;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-
-    .forwhom-right {
-      position: relative;
-    }
-    .forwhom-decoration {
-      border: 1px solid rgba(201,168,76,0.15);
-      padding: 48px;
-      background: var(--graphite);
-      position: relative;
-    }
-    .forwhom-decoration::before {
-      content: '';
-      position: absolute;
-      top: -1px; left: -1px;
-      width: 40px; height: 40px;
-      border-top: 2px solid var(--gold);
-      border-left: 2px solid var(--gold);
-    }
-    .forwhom-decoration::after {
-      content: '';
-      position: absolute;
-      bottom: -1px; right: -1px;
-      width: 40px; height: 40px;
-      border-bottom: 2px solid var(--gold);
-      border-right: 2px solid var(--gold);
-    }
-    .forwhom-quote {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(16px, 2vw, 22px);
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--text);
-      margin-bottom: 24px;
-    }
-    .forwhom-quote em {
-      font-style: normal;
-      color: var(--gold);
-    }
-    .forwhom-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.8;
-    }
-
-    /* ══════════════════════════════════════════
-       BLOCK 10 — FINAL CTA
-    ══════════════════════════════════════════ */
-    #cta-final {
-      padding: 120px 0;
-      background: linear-gradient(180deg, var(--bg) 0%, #0a0805 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    #cta-final::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 600px;
-      height: 600px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
-    }
-
-    .cta-inner {
+    .cover-inner {
       text-align: center;
+      color: #F0E8D4;
+      max-width: 560px;
+      padding: 40px;
       position: relative;
       z-index: 1;
     }
-    .cta-inner .section-label { justify-content: center; display: flex; }
-    .cta-inner h2 {
-      margin-bottom: 24px;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .cta-inner p {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto 48px;
-      line-height: 1.9;
-    }
-    .cta-inner .btn-group { justify-content: center; }
 
-    /* ══════════════════════════════════════════
-       FOOTER
-    ══════════════════════════════════════════ */
-    footer {
-      padding: 60px 0 40px;
-      border-top: 1px solid rgba(201,168,76,0.15);
-      background: var(--graphite);
-    }
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 32px;
-    }
-    .footer-brand { }
-    .footer-logo {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 22px;
-      font-weight: 900;
+    .cover-eyebrow {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 36px;
     }
-    .footer-logo span { color: var(--text); }
-    .footer-tagline {
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-      max-width: 280px;
+
+    .cover-photo-frame {
+      width: 220px;
+      height: 280px;
+      margin: 0 auto 44px;
+      position: relative;
+    }
+    .cover-photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+      border: 1px solid rgba(184, 137, 42, 0.4);
+      pointer-events: none;
+    }
+    .cover-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cover-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #2A1D0A, #1A1208);
+      border: 1px solid rgba(184,137,42,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cover-photo-placeholder svg { opacity: 0.25; }
+    .cover-photo-placeholder span {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(184,137,42,0.5);
+    }
+
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 900;
+      color: #F0E8D4;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+    .cover-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .cover-subtitle {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(240,232,212,0.65);
+      margin-bottom: 36px;
       line-height: 1.7;
     }
-    .footer-role {
-      font-size: 11px;
-      color: var(--gold);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-    .footer-links a {
-      color: var(--text-muted);
-      text-decoration: none;
+
+    .cover-year {
+      font-family: 'Playfair Display', serif;
       font-size: 13px;
-      letter-spacing: 0.05em;
-      transition: color 0.2s;
+      letter-spacing: 0.35em;
+      color: rgba(184,137,42,0.7);
+      margin-top: 36px;
+    }
+
+    .cover-ornament {
+      color: var(--gold);
+      font-size: 20px;
+      letter-spacing: 0.2em;
+      margin: 18px 0;
+      opacity: 0.7;
+    }
+
+    /* ═══════════════════════════════════
+       DEDICATION PAGE
+    ═══════════════════════════════════ */
+    #dedication {
+      background: var(--paper-dark);
+    }
+    .dedication-inner {
+      min-height: 60vh;
       display: flex;
       align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .dedication-text {
+      max-width: 420px;
+    }
+    .dedication-text p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25em;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+    .dedication-text .from {
+      font-family: 'EB Garamond', serif;
+      font-style: normal;
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 24px;
+    }
+
+    /* ═══════════════════════════════════
+       TABLE OF CONTENTS
+    ═══════════════════════════════════ */
+    #toc .toc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    .toc-list {
+      list-style: none;
+    }
+    .toc-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--paper-deep);
+    }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-chapter {
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .toc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ink);
+      flex: 1;
+    }
+    .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--gold-line);
+      margin: 0 12px;
+      min-width: 20px;
+    }
+    .toc-page {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    /* ═══════════════════════════════════
+       CHAPTER OPENER
+    ═══════════════════════════════════ */
+    .chapter-opener {
+      background: var(--paper-dark);
+      min-height: 55vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .chapter-opener::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .chapter-opener::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    }
+    .chapter-number-big {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(120px, 20vw, 200px);
+      font-weight: 900;
+      color: rgba(184, 137, 42, 0.06);
+      pointer-events: none;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .chapter-opener-content {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      padding: 60px 40px;
+    }
+    .chapter-opener-num {
+      font-family: 'EB Garamond', serif;
+      font-size: 12px;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 24px;
+    }
+    .chapter-opener-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 3.5vw, 34px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+    .chapter-opener-sub {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* ═══════════════════════════════════
+       PHOTO LAYOUTS
+    ═══════════════════════════════════ */
+    .photo-full {
+      width: calc(100% + 144px);
+      margin-left: -72px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-full-placeholder {
+      width: calc(100% + 144px);
+      margin-left: -72px;
+      aspect-ratio: 16/9;
+      background: linear-gradient(160deg, var(--paper-deep) 0%, var(--paper-dark) 100%);
+      border-top: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .photo-full-placeholder svg { opacity: 0.25; }
+    .photo-full-placeholder span {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    .photo-caption {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-faint);
+      text-align: center;
+      margin-top: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .photo-row {
+      display: grid;
+      gap: 14px;
+      margin: 28px 0;
+    }
+    .photo-row-2 { grid-template-columns: 1fr 1fr; }
+    .photo-row-3 { grid-template-columns: 2fr 1fr; }
+
+    .photo-item {
+      position: relative;
+    }
+    .photo-item img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-item-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--paper-dark);
+      border: 1px solid var(--gold-line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
     }
-    .footer-links a:hover { color: var(--gold); }
-    .footer-links a svg { width: 18px; height: 18px; }
-    .footer-copy {
+    .photo-item-placeholder svg { opacity: 0.2; }
+    .photo-item-placeholder span {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+    .photo-item-tall {
+      aspect-ratio: 3/4;
+    }
+    .photo-item-tall .photo-item-placeholder {
+      aspect-ratio: 3/4;
+    }
+
+    /* ═══════════════════════════════════
+       SPREAD — full bleed dark
+    ═══════════════════════════════════ */
+    .spread-dark {
+      background: linear-gradient(160deg, #1C1208, #2E1D0A);
+      color: #F0E8D4;
+      position: relative;
+      overflow: hidden;
+    }
+    .spread-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .spread-dark .page-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .spread-dark h2,
+    .spread-dark h3 {
+      color: #F0E8D4;
+    }
+    .spread-dark p {
+      color: rgba(240,232,212,0.8);
+    }
+    .spread-dark .pull-quote {
+      color: #F0E8D4;
+      border-left-color: var(--gold);
+    }
+    .spread-dark .gold-rule {
+      background: var(--gold);
+    }
+    .spread-dark .page-num {
+      color: rgba(184,137,42,0.45);
+      border-top-color: rgba(184,137,42,0.2);
+    }
+
+    /* ═══════════════════════════════════
+       EPILOGUE
+    ═══════════════════════════════════ */
+    #epilogue {
+      background: var(--paper-dark);
+    }
+    .epilogue-header {
       text-align: center;
-      margin-top: 40px;
-      padding-top: 32px;
-      border-top: 1px solid rgba(201,168,76,0.07);
-      font-size: 11px;
-      color: rgba(245,240,232,0.25);
-      letter-spacing: 0.1em;
+      margin-bottom: 48px;
+    }
+    .epilogue-header .chapter-label {
+      font-size: 13px;
+    }
+    .epilogue-header h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      color: var(--bordeaux);
     }
 
-    /* ══════════════════════════════════════════
-       SCROLL ANIMATIONS
-    ══════════════════════════════════════════ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+    /* ═══════════════════════════════════
+       COLOPHON
+    ═══════════════════════════════════ */
+    #colophon {
+      background: linear-gradient(175deg, #1C1208, #2A1B09);
+      color: #F0E8D4;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
+    #colophon .page-inner {
+      text-align: center;
+      padding-top: 80px;
+      padding-bottom: 80px;
     }
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
+    .colophon-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: var(--gold);
+      opacity: 0.7;
+      margin-bottom: 24px;
+    }
+    .colophon-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #F0E8D4;
+      margin-bottom: 8px;
+    }
+    .colophon-year {
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      color: rgba(184,137,42,0.65);
+      margin-bottom: 40px;
+    }
+    .colophon-note {
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(240,232,212,0.45);
+      max-width: 340px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
 
-    /* ══════════════════════════════════════════
+    /* ═══════════════════════════════════
        RESPONSIVE
-    ══════════════════════════════════════════ */
-    @media (max-width: 900px) {
-      .hero-grid,
-      .about-grid,
-      .diagnostics-grid,
-      .forwhom-inner {
-        grid-template-columns: 1fr;
-        gap: 48px;
+    ═══════════════════════════════════ */
+    @media (max-width: 720px) {
+      .page-inner {
+        padding: 44px 32px;
       }
-      .hero-photo-wrap { justify-content: center; }
-      .hero-photo-frame { max-width: 320px; }
-      .before-after { grid-template-columns: 1fr; }
-      .diagnostics-inner { padding: 40px 28px; }
-      .case-card { padding: 36px 24px; }
+      .photo-full,
+      .photo-full-placeholder {
+        width: calc(100% + 64px);
+        margin-left: -32px;
+      }
+      .photo-row-3 { grid-template-columns: 1fr 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .method-steps {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 480px) {
+      .page-inner {
+        padding: 36px 24px;
       }
-      .stats-row { gap: 28px; }
-      .footer-inner { flex-direction: column; }
-      .pricing-grid { grid-template-columns: 1fr; }
+      .photo-full,
+      .photo-full-placeholder {
+        width: calc(100% + 48px);
+        margin-left: -24px;
+      }
+      .photo-row-2,
+      .photo-row-3 { grid-template-columns: 1fr; }
+      .cover-inner { padding: 24px 20px; }
+      .cover-photo-frame { width: 180px; height: 230px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ══ NAVIGATION ══ -->
-  <nav id="navbar">
-    <div class="container nav-inner">
-      <a href="#hero" class="nav-logo">VIKTORIA<span>.EXE</span></a>
-      <a href="#diagnostics" class="btn btn-primary nav-cta">ДИАГНОСТИКА</a>
+  <!-- ══════════════════════════════════════════
+       ОБЛОЖКА
+  ══════════════════════════════════════════ -->
+  <div id="cover">
+    <span class="cover-corner cover-corner--tl"></span>
+    <span class="cover-corner cover-corner--tr"></span>
+    <span class="cover-corner cover-corner--bl"></span>
+    <span class="cover-corner cover-corner--br"></span>
+
+    <div class="cover-inner">
+      <p class="cover-eyebrow">Книга воспоминаний</p>
+
+      <div class="cover-photo-frame">
+        <div class="cover-photo-placeholder">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span>Фото Витьки</span>
+        </div>
+      </div>
+
+      <h1 class="cover-title">
+        Сказ о <em>Витьке-Граммофоне</em>
+      </h1>
+
+      <p class="cover-subtitle">
+        История, которую знают все,<br />но которую давно пора записать
+      </p>
+
+      <div class="cover-ornament">· · ·</div>
+
+      <p style="font-family:'EB Garamond',serif; font-style:italic; font-size:15px; color:rgba(240,232,212,0.55); letter-spacing:0.05em;">
+        Великий Новгород — Москва<br />39 лет дружбы
+      </p>
+
+      <p class="cover-year">MMXXV</p>
     </div>
-  </nav>
+  </div>
 
-  <!-- ══ BLOCK 1 — HERO ══ -->
-  <section id="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <p class="hero-eyebrow">VIKTORIA.EXE 2.0</p>
-          <span class="gold-line"></span>
-          <h1 class="hero-title reveal">
-            Бизнес не должен держаться <em>только на владельце</em>
-          </h1>
-          <p class="hero-sub reveal reveal-delay-1">
-            Помогаю экспертам и предпринимателям перестраивать процессы, систему работы и точки роста через AI — без хаоса, перегруза и лишних затрат.
-          </p>
-          <div class="btn-group reveal reveal-delay-2">
-            <a href="#diagnostics" class="btn btn-primary">ПРОЙТИ ДИАГНОСТИКУ</a>
-            <a href="https://t.me/" class="btn btn-secondary">НАПИСАТЬ В ЛИЧКУ</a>
-          </div>
-          <div class="hero-tags reveal reveal-delay-3">
-            <span>AI-стратег</span>
-            <span>Системное мышление</span>
-            <span>Перестройка бизнеса через AI</span>
-          </div>
-        </div>
-
-        <div class="hero-photo-wrap reveal">
-          <div class="hero-glow"></div>
-          <div class="hero-photo-frame">
-            <!-- Replace src with actual photo -->
-            <div class="hero-photo-placeholder">
-              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1">
-                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-              </svg>
-              <p>Фото Виктории</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 2 — PROBLEM ══ -->
-  <section id="problem">
-    <div class="container">
-      <div class="problem-header reveal">
-        <p class="section-label">ПРОБЛЕМА</p>
-        <span class="gold-line" style="margin: 0 auto 0;"></span>
-        <h2 style="margin-top: 24px;">Почему бизнес растёт, а свободы больше не становится?</h2>
-      </div>
-      <div class="problem-grid">
-        <div class="problem-card reveal">
-          <h3>Без тебя всё замедляется.</h3>
-          <p>Даже короткий отпуск превращается в стресс.</p>
-        </div>
-        <div class="problem-card reveal reveal-delay-1">
-          <h3>Все важные решения — через тебя.</h3>
-          <p>Команда ждёт указаний вместо действий.</p>
-        </div>
-        <div class="problem-card reveal reveal-delay-2">
-          <h3>Пробовал делегировать.</h3>
-          <p>Но контроль всё равно остаётся на тебе.</p>
-        </div>
-        <div class="problem-card reveal reveal-delay-3">
-          <h3>Контент, продажи и развитие.</h3>
-          <p>Всё завязано на владельце.</p>
-        </div>
-        <div class="problem-card reveal">
-          <h3>Нет времени на стратегию.</h3>
-          <p>Ты постоянно тушишь операционные пожары.</p>
-        </div>
-      </div>
-      <div class="problem-final reveal">
-        <p>Если убрать тебя из системы на неделю — что останется работать?</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 3 — DIAGNOSTICS ══ -->
-  <section id="diagnostics">
-    <div class="container">
-      <div class="diagnostics-inner reveal">
-        <div class="diagnostics-grid">
-          <div class="diagnostics-left">
-            <p class="section-label">ДИАГНОСТИКА</p>
-            <span class="gold-line"></span>
-            <h2>Проверь уровень зависимости бизнеса от владельца</h2>
-            <p style="margin-top: 16px;">За 5 минут диагностика покажет:</p>
-            <ul class="check-list">
-              <li>Где бизнес теряет время</li>
-              <li>Какие процессы завязаны на тебе</li>
-              <li>Что можно делегировать</li>
-              <li>Что можно автоматизировать</li>
-              <li>Где AI даст максимальный эффект</li>
-            </ul>
-          </div>
-          <div class="diagnostics-right">
-            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.9;">
-              Бесплатная диагностика — это не продажа. Это честный срез: где сейчас узкие места, как система работает без тебя, и с чего стоит начать изменения.
-            </p>
-            <a href="#cta-final" class="btn btn-primary" style="width: 100%; text-align: center; display: block;">
-              ПОЛУЧИТЬ ПЕРСОНАЛЬНЫЙ РАЗБОР
-            </a>
-            <p style="font-size: 11px; color: var(--text-muted); text-align: center; letter-spacing: 0.1em;">
-              Бесплатно · 5 минут · Без обязательств
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 4 — ABOUT ══ -->
-  <section id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-photo-frame reveal">
-          <!-- Replace with actual photo -->
-          <div class="about-photo-placeholder">Фото Виктории</div>
-        </div>
-        <div class="about-content reveal reveal-delay-1">
-          <p class="section-label">КТО Я</p>
-          <span class="gold-line"></span>
-          <h2>Виктория Зелина — AI-стратег</h2>
-          <p style="margin-top: 24px;">
-            <strong>16,5 лет службы в МВД</strong> научили меня видеть систему там, где другие видят хаос.
-          </p>
-          <p>
-            <strong>10+ лет предпринимательского опыта</strong> показали другую сторону — как легко владельцу стать главным ограничением собственного бизнеса.
-          </p>
-          <p>
-            Сегодня я соединяю стратегию, системное мышление и AI-инструменты, чтобы помогать экспертам и предпринимателям строить бизнес, который способен расти без постоянного ручного управления.
-          </p>
-          <p>
-            Я не внедряю нейросети ради нейросетей. Я ищу точки, где технология действительно снимает нагрузку, экономит ресурсы и помогает системе работать эффективнее.
-          </p>
-          <div class="stats-row">
-            <div class="stat">
-              <span class="stat-number">1000+</span>
-              <span class="stat-label">обученных учеников</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">10+</span>
-              <span class="stat-label">лет предпринимательского опыта</span>
-            </div>
-            <div class="stat">
-              <span class="stat-number">16.5</span>
-              <span class="stat-label">лет системной работы</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 5 — METHODOLOGY ══ -->
-  <section id="methodology">
-    <div class="container">
-      <div class="method-header reveal">
-        <p class="section-label" style="text-align: center;">МЕТОДОЛОГИЯ</p>
-        <h2>SYSTEM.EXE</h2>
-        <p>Фирменная система перестройки бизнеса через AI</p>
-      </div>
-      <div class="method-steps reveal">
-        <div class="method-step">
-          <span class="step-num">01</span>
-          <span class="step-title">Диагностика</span>
-        </div>
-        <div class="method-step">
-          <span class="step-num">02</span>
-          <span class="step-title">Карта текущей системы</span>
-        </div>
-        <div class="method-step">
-          <span class="step-num">03</span>
-          <span class="step-title">Поиск ограничений</span>
-        </div>
-        <div class="method-step">
-          <span class="step-num">04</span>
-          <span class="step-title">Пересборка бизнес-модели</span>
-        </div>
-        <div class="method-step">
-          <span class="step-num">05</span>
-          <span class="step-title">Усиление через AI</span>
-        </div>
-        <div class="method-step">
-          <span class="step-num">06</span>
-          <span class="step-title">Внедрение изменений</span>
-        </div>
-        <div class="method-step">
-          <span class="step-num">07</span>
-          <span class="step-title">Масштабирование</span>
-        </div>
-      </div>
-      <div class="method-footer reveal">
-        <p>Сначала система. Потом инструменты.</p>
-        <span>Именно поэтому внедрение работает.</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 6 — CASE ══ -->
-  <section id="case">
-    <div class="container">
-      <div class="case-header reveal">
-        <p class="section-label" style="text-align: center;">РЕЗУЛЬТАТ РАБОТЫ</p>
-        <span class="gold-line" style="margin: 0 auto;"></span>
-        <h2 style="margin-top: 20px; text-align: center;">Кейс из практики</h2>
-      </div>
-      <div class="case-card reveal">
-        <p class="case-name">Мария — эксперт</p>
-        <div class="before-after">
-          <div class="ba-block ba-before">
-            <span class="ba-label">ДО</span>
-            <p class="ba-main">−90 000 ₽</p>
-            <ul class="ba-items">
-              <li>Не верила в ВКонтакте</li>
-              <li>Много работала без результата</li>
-            </ul>
-          </div>
-          <div class="ba-block ba-after">
-            <span class="ba-label">ПОСЛЕ</span>
-            <p class="ba-main">+376 290 ₽</p>
-            <ul class="ba-items">
-              <li>Рост подписчиков</li>
-              <li>Заказ на 45 000 ₽</li>
-              <li>Подключение семьи к бизнесу</li>
-              <li>Покупка автомобиля</li>
-            </ul>
-          </div>
-        </div>
-        <div class="case-result">
-          <p class="result-num">Из −90 000 ₽ в +376 290 ₽ за 3 месяца</p>
-          <p>Системная работа, а не случайность</p>
-        </div>
-        <div class="case-quote">
-          «Я не верила, что ВКонтакте может работать для моей ниши. Виктория помогла выстроить систему, и результат превзошёл все ожидания. Теперь бизнес работает даже когда я в отпуске.»
-          <br /><br />
-          <strong style="color: var(--text); font-size: 12px; letter-spacing: 0.1em;">— Мария</strong>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 7 — PRICING ══ -->
-  <section id="pricing">
-    <div class="container">
-      <div class="pricing-header reveal">
-        <p class="section-label" style="text-align: center;">С ЧЕГО НАЧАТЬ</p>
-        <span class="gold-line" style="margin: 0 auto 24px;"></span>
-        <h2>Варианты работы</h2>
-      </div>
-      <div class="pricing-grid">
-        <div class="pricing-card reveal">
-          <p class="pricing-tag">Нужна ясность</p>
-          <p class="pricing-name">Стратегическая сессия</p>
-          <p class="pricing-price">10 000 ₽</p>
-          <p class="pricing-desc">За 2 часа находим ограничения и составляем конкретный план действий.</p>
-          <a href="#cta-final" class="btn btn-secondary">ЗАПИСАТЬСЯ</a>
-        </div>
-        <div class="pricing-card featured reveal reveal-delay-1">
-          <p class="pricing-tag">Нужен план роста</p>
-          <p class="pricing-name">Стратегия на 90 дней</p>
-          <p class="pricing-price">50 000 ₽</p>
-          <p class="pricing-desc">Полная система роста, позиционирования и внедрения AI.</p>
-          <a href="#cta-final" class="btn btn-primary">ЗАПИСАТЬСЯ</a>
-        </div>
-        <div class="pricing-card reveal reveal-delay-2">
-          <p class="pricing-tag">Нужно внедрение</p>
-          <p class="pricing-name">Стратегия + сопровождение</p>
-          <p class="pricing-price">150 000 ₽</p>
-          <p class="pricing-desc">Еженедельная работа, внедрение и поддержка.</p>
-          <a href="#cta-final" class="btn btn-secondary">ЗАПИСАТЬСЯ</a>
-        </div>
-        <div class="pricing-card reveal reveal-delay-3">
-          <p class="pricing-tag">Нужна полная перестройка</p>
-          <p class="pricing-name">Под ключ</p>
-          <p class="pricing-price">Индивидуально</p>
-          <p class="pricing-desc">Комплексная работа от стратегии до обучения команды.</p>
-          <a href="#cta-final" class="btn btn-secondary">ЗАПИСАТЬСЯ</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 8 — TESTIMONIALS ══ -->
-  <section id="testimonials">
-    <div class="container">
-      <div class="testimonials-header reveal">
-        <p class="section-label" style="text-align: center;">ОТЗЫВЫ</p>
-        <span class="gold-line" style="margin: 0 auto 24px;"></span>
-        <h2>Что говорят клиенты</h2>
-      </div>
-      <div class="testimonials-grid">
-        <div class="testimonial-card reveal">
-          <p class="testimonial-text">
-            За 3 месяца работы с Викторией я наконец выстроила систему, которая работает без меня. Делегирование перестало быть страшным словом, а команда начала действовать самостоятельно.
-          </p>
-          <div class="testimonial-author">
-            <div class="author-avatar">
-              <div class="author-avatar-placeholder">А</div>
-            </div>
-            <div>
-              <p class="author-name">Анна Смирнова</p>
-              <p class="author-niche">Онлайн-школа</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal reveal-delay-1">
-          <p class="testimonial-text">
-            Я скептически относился к AI в бизнесе. Но Виктория показала, как конкретные инструменты решают конкретные задачи. Сэкономили 40 часов в месяц на рутине.
-          </p>
-          <div class="testimonial-author">
-            <div class="author-avatar">
-              <div class="author-avatar-placeholder">Д</div>
-            </div>
-            <div>
-              <p class="author-name">Дмитрий Козлов</p>
-              <p class="author-niche">Строительный бизнес</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card reveal reveal-delay-2">
-          <p class="testimonial-text">
-            Самое ценное — это не инструменты, а системный взгляд на бизнес. Виктория помогла увидеть, где я сам был узким местом, и как это исправить.
-          </p>
-          <div class="testimonial-author">
-            <div class="author-avatar">
-              <div class="author-avatar-placeholder">Е</div>
-            </div>
-            <div>
-              <p class="author-name">Елена Фёдорова</p>
-              <p class="author-niche">Консалтинг</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 9 — FOR WHOM ══ -->
-  <section id="forwhom">
-    <div class="container">
-      <div class="forwhom-inner">
-        <div class="forwhom-left reveal">
-          <p class="section-label">ДЛЯ КОГО</p>
-          <span class="gold-line"></span>
-          <h2>Кому подойдёт эта работа</h2>
-          <p style="margin-top: 12px; margin-bottom: 36px;">
-            Если хотя бы один пункт — про тебя, тебе сюда.
-          </p>
-          <ul class="forwhom-list">
-            <li>Экспертам</li>
-            <li>Предпринимателям</li>
-            <li>Владельцам команд</li>
-            <li>Онлайн-школам</li>
-            <li>Тем, кто устал тащить всё на себе</li>
-            <li>Тем, кто хочет масштабироваться без хаоса</li>
-          </ul>
-        </div>
-        <div class="forwhom-right reveal reveal-delay-1">
-          <div class="forwhom-decoration">
-            <p class="forwhom-quote">
-              Твой бизнес должен работать <em>на тебя</em>, а не ты на бизнес.
-            </p>
-            <p class="forwhom-sub">
-              AI — это не магия и не замена команды. Это инструмент, который при правильном применении снимает нагрузку, освобождает время и позволяет сосредоточиться на том, что действительно важно.
-            </p>
-            <div style="margin-top: 32px;">
-              <a href="#diagnostics" class="btn btn-primary" style="display: block; text-align: center;">
-                ПРОЙТИ ДИАГНОСТИКУ
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ BLOCK 10 — FINAL CTA ══ -->
-  <section id="cta-final">
-    <div class="container">
-      <div class="cta-inner">
-        <p class="section-label">НАЧАТЬ ПРЯМО СЕЙЧАС</p>
-        <span class="gold-line" style="margin: 0 auto 24px;"></span>
-        <h2 class="reveal">Начни с диагностики</h2>
-        <p class="reveal reveal-delay-1">
-          За 5 минут ты увидишь, где именно бизнес зависит от тебя сильнее всего и какие точки роста сейчас остаются незамеченными.
+  <!-- ══════════════════════════════════════════
+       ПОСВЯЩЕНИЕ
+  ══════════════════════════════════════════ -->
+  <div class="page" id="dedication">
+    <div class="page-inner dedication-inner">
+      <div class="dedication-text">
+        <div class="ornament"><span class="ornament-sym">✦</span></div>
+        <p>
+          Посвящается человеку, <br />
+          которого невозможно не запомнить,<br />
+          невозможно не полюбить<br />
+          и невозможно заменить.
         </p>
-        <div class="btn-group reveal reveal-delay-2">
-          <a href="https://t.me/" class="btn btn-primary">ПРОЙТИ ДИАГНОСТИКУ</a>
-          <a href="https://t.me/" class="btn btn-secondary">НАПИСАТЬ В ЛИЧКУ</a>
-        </div>
+        <p class="from" style="margin-top:32px;">— С любовью, от всей семьи —</p>
+        <div class="ornament"><span class="ornament-sym">✦</span></div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- ══ FOOTER ══ -->
-  <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <p class="footer-logo">VIKTORIA<span>.EXE</span></p>
-          <p class="footer-role">AI-стратег</p>
-          <p class="footer-tagline">Перестраиваю бизнес через AI без хаоса и перегруза</p>
+  <!-- ══════════════════════════════════════════
+       ОГЛАВЛЕНИЕ
+  ══════════════════════════════════════════ -->
+  <div class="page" id="toc">
+    <div class="page-inner">
+      <p class="toc-title">Оглавление</p>
+      <div class="gold-rule" style="margin:0 auto 40px;"></div>
+
+      <ul class="toc-list">
+        <li>
+          <span class="toc-chapter">Глава I</span>
+          <span class="toc-name">Как в Великом Новгороде появился человек, который смеялся громче грозы</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">5</span>
+        </li>
+        <li>
+          <span class="toc-chapter">Глава II</span>
+          <span class="toc-name">Почему некоторые люди остаются навсегда</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">8</span>
+        </li>
+        <li>
+          <span class="toc-chapter">Глава III</span>
+          <span class="toc-name">Легенда о плюшках в подъезде</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">11</span>
+        </li>
+        <li>
+          <span class="toc-chapter">Глава IV</span>
+          <span class="toc-name">Как Витька стал частью семьи</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">15</span>
+        </li>
+        <li>
+          <span class="toc-chapter">Глава V</span>
+          <span class="toc-name">Настоящий мужик</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">18</span>
+        </li>
+        <li>
+          <span class="toc-chapter">Эпилог</span>
+          <span class="toc-name">39 лет спустя…</span>
+          <span class="toc-dots"></span>
+          <span class="toc-page">22</span>
+        </li>
+      </ul>
+
+      <p class="page-num">3</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА I — ОТКРЫВАШКА
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-opener">
+      <span class="chapter-number-big">I</span>
+      <div class="chapter-opener-content">
+        <p class="chapter-opener-num">Глава первая</p>
+        <h2 class="chapter-opener-title">
+          Как в Великом Новгороде<br />появился человек,<br />
+          который смеялся громче грозы
+        </h2>
+        <p class="chapter-opener-sub">
+          Великий Новгород, начало 1980-х
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА I — ТЕКСТ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner">
+      <p class="chapter-label">Глава I</p>
+      <div class="gold-rule"></div>
+
+      <p class="drop-cap">
+        Если где-нибудь в Великом Новгороде внезапно раздался смех такой силы,
+        что голуби одновременно взлетели с трёх соседних дворов, можно не
+        проверять. Это Витька.
+      </p>
+
+      <p>
+        Он не смеялся тихо. Он не умел смеяться тихо. Смех у него был отдельным
+        существом — громким, заразительным, живым. Тем смехом, который не
+        оставляет выбора: либо смеёшься вместе, либо уходишь в другую комнату.
+        Большинство выбирало первое.
+      </p>
+
+      <div class="pull-quote">
+        «Люди уходят, а настоящие — остаются.»
+      </div>
+
+      <p>
+        Витька был из тех, кто остаётся. Не потому что некуда идти. А потому
+        что рядом с ним всегда что-то происходит — какая-то история, какая-то
+        авантюра, какой-то разговор, который потом вспоминаешь годами.
+      </p>
+
+      <!-- Фото на всю ширину -->
+      <div style="margin: 36px 0;">
+        <div class="photo-full-placeholder">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+            <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M8 5V3m8 2V3"/>
+          </svg>
+          <span>Великий Новгород · 1980-е</span>
         </div>
-        <div class="footer-links">
-          <a href="https://vk.com/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.335-3.202C5.029 10.818 4.36 8.54 4.36 8.006c0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.677.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.743c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.762-.491h1.744c.525 0 .643.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.2 1.253.745.847 1.32 1.558 1.473 2.05.17.491-.085.745-.576.745z"/></svg>
-            ВКонтакте
-          </a>
-          <a href="https://t.me/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.43 13.947l-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.72.612z"/></svg>
-            Telegram
-          </a>
-          <a href="https://instagram.com/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-            Instagram
-          </a>
+        <p class="photo-caption">Тот самый двор. Та самая эпоха.</p>
+      </div>
+
+      <p>
+        Первое впечатление у всех одинаковое: громко, ярко, невозможно не
+        заметить. Второе — уже совсем другое: надёжно, тепло, с таким человеком
+        не страшно.
+      </p>
+
+      <p class="page-num">5</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА I — ПРОДОЛЖЕНИЕ (тёмный разворот)
+  ══════════════════════════════════════════ -->
+  <div class="page spread-dark">
+    <div class="page-inner">
+      <p class="chapter-label" style="color:rgba(184,137,42,0.8);">Глава I · продолжение</p>
+      <div class="gold-rule"></div>
+
+      <h3 style="color:#F0E8D4; margin-bottom:28px; font-size:1.3em;">
+        Об имени, прозвище и том, как они появились
+      </h3>
+
+      <p>
+        Граммофон — это не оскорбление. Это звание. Граммофон — потому что
+        громкий и потому что музыка. Потому что с ним шумно и весело, и
+        выключить невозможно, и не хочется.
+      </p>
+
+      <p>
+        Имена, которые дают не родители, а друзья — самые точные.
+        Родители выбирают из книги, а друзья — из жизни.
+      </p>
+
+      <div class="pull-quote" style="border-left-color:var(--gold);">
+        Такие люди — штучный товар.<br />
+        В каждом поколении их единицы.
+      </div>
+
+      <p>
+        И тебе повезло оказаться именно в том дворе, именно в то время,
+        именно рядом с тем человеком, у которого смех громче любого
+        граммофона.
+      </p>
+
+      <div class="ornament"><span class="ornament-sym" style="color:var(--gold);">✦</span></div>
+
+      <!-- Фото 2 в ряд -->
+      <div class="photo-row photo-row-2">
+        <div class="photo-item">
+          <div class="photo-item-placeholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото · детство</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото · юность</span>
+          </div>
         </div>
       </div>
-      <p class="footer-copy">© 2025 VIKTORIA.EXE — AI-стратег Виктория Зелина</p>
+
+      <p class="page-num" style="color:rgba(184,137,42,0.45); border-top-color:rgba(184,137,42,0.2);">6</p>
     </div>
-  </footer>
+  </div>
 
-  <script>
-    // Sticky nav
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
+  <!-- ══════════════════════════════════════════
+       ГЛАВА II — ОТКРЫВАШКА
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-opener">
+      <span class="chapter-number-big">II</span>
+      <div class="chapter-opener-content">
+        <p class="chapter-opener-num">Глава вторая</p>
+        <h2 class="chapter-opener-title">
+          Почему некоторые<br />люди остаются навсегда
+        </h2>
+        <p class="chapter-opener-sub">
+          О дружбе, которую не объяснишь словами
+        </p>
+      </div>
+    </div>
+  </div>
 
-    // Scroll reveal
-    const reveals = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(el => observer.observe(el));
-  </script>
+  <!-- ══════════════════════════════════════════
+       ГЛАВА II — ТЕКСТ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner">
+      <p class="chapter-label">Глава II</p>
+      <div class="gold-rule"></div>
+
+      <p class="drop-cap">
+        Есть люди, которым неудобно звонить поздно вечером. Есть люди,
+        которым неудобно вообще просить помощи. А есть Витька.
+      </p>
+
+      <p>
+        Ему можно позвонить ночью. Сказать: «Выручай». И первый вопрос будет
+        не «зачем?», а «куда ехать?».
+      </p>
+
+      <div class="scene">
+        <p>Поздний вечер. Телефон звонит.</p>
+        <p>— Витька, беда.</p>
+        <p>— Говори.</p>
+        <p>— Нужно…</p>
+        <p>— Еду. Где ты?</p>
+        <p>Не «ладно, подумаю». Не «давай завтра». Еду — и точка.</p>
+      </div>
+
+      <p>
+        Это и есть настоящая дружба. Не та, что красиво выглядит на фотографиях.
+        А та, что работает в три ночи без объяснений и вопросов.
+      </p>
+
+      <p>
+        Не каждому выпадает такой человек. Нам выпал.
+      </p>
+
+      <!-- 3 колонки -->
+      <div class="photo-row photo-row-3">
+        <div class="photo-item" style="aspect-ratio:unset;">
+          <div class="photo-item-placeholder" style="aspect-ratio:4/3;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото вместе</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder photo-item-tall">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+      </div>
+      <p class="photo-caption">Несколько мгновений из тридцати девяти лет.</p>
+
+      <p class="page-num">8</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА II — РАЗВОРОТ С ЦИТАТОЙ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner" style="display:flex; flex-direction:column; justify-content:center; min-height:60vh;">
+      <div class="ornament"><span class="ornament-sym">✦</span></div>
+
+      <p style="font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(18px,3vw,26px); line-height:1.6; text-align:center; color:var(--ink); margin-bottom:32px;">
+        «Настоящих друзей судьба выдаёт человеку поштучно.<br />
+        Не десятками. Не сотнями.<br />
+        Иногда одного хватает на целую жизнь.»
+      </p>
+
+      <p style="text-align:center; font-size:13px; letter-spacing:0.2em; color:var(--gold);">
+        — Из этой книги —
+      </p>
+
+      <div class="ornament"><span class="ornament-sym">✦</span></div>
+
+      <p class="page-num">9</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА III — ОТКРЫВАШКА
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-opener">
+      <span class="chapter-number-big">III</span>
+      <div class="chapter-opener-content">
+        <p class="chapter-opener-num">Глава третья</p>
+        <h2 class="chapter-opener-title">
+          Легенда<br />о плюшках в подъезде
+        </h2>
+        <p class="chapter-opener-sub">
+          И о том, что мелочи — это не мелочи
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА III — ТЕКСТ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner">
+      <p class="chapter-label">Глава III</p>
+      <div class="gold-rule"></div>
+
+      <p class="drop-cap">
+        В каждой долгой дружбе есть свои легенды. Истории, которые
+        рассказывают снова и снова — и каждый раз они становятся чуть ярче,
+        чуть смешнее, чуть теплее.
+      </p>
+
+      <p>
+        Плюшки в подъезде — это одна из таких историй. Простая, в общем-то,
+        история. Но именно такие и остаются.
+      </p>
+
+      <p>
+        Потому что не все приносят плюшки. Большинство людей приходят
+        с пустыми руками или не приходят вовсе. А Витька — с плюшками.
+        Потому что знал: это важно. Не подарок, не повод. Просто тепло.
+      </p>
+
+      <div class="pull-quote">
+        Мелочи — это и есть жизнь.<br />
+        Из них складывается всё остальное.
+      </div>
+
+      <div class="photo-full-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+          <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M8 5V3m8 2V3"/>
+        </svg>
+        <span>Фото · наш подъезд, наш двор</span>
+      </div>
+      <p class="photo-caption">Здесь всё и началось.</p>
+
+      <p class="page-num">11</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА III — тёмный разворот со сценой
+  ══════════════════════════════════════════ -->
+  <div class="page spread-dark">
+    <div class="page-inner">
+      <p class="chapter-label" style="color:rgba(184,137,42,0.8);">Глава III · продолжение</p>
+      <div class="gold-rule"></div>
+
+      <h3 style="color:#F0E8D4; margin-bottom:24px; font-size:1.2em;">
+        Воспоминание, которое помнят все
+      </h3>
+
+      <p>
+        Если попросить каждого члена семьи назвать первое, что приходит на ум
+        при слове «Витька», у всех найдётся своя история. Разные истории.
+        Но в каждой — одно и то же: тепло.
+      </p>
+
+      <div class="scene" style="background:rgba(255,255,255,0.05); border-color:rgba(184,137,42,0.3); color:rgba(240,232,212,0.85);">
+        <p>Дверь открывается.</p>
+        <p>Запах плюшек раньше самого Витьки.</p>
+        <p>— Принёс! Ещё горячие!</p>
+        <p>Дети уже бегут из комнаты.</p>
+        <p>Такое не забывают.</p>
+      </div>
+
+      <p>
+        Это не про выпечку. Это про внимание. Про то, что ты помнишь о людях.
+        Про то, что тебе не лень. Про то, что ты такой — и всегда таким был.
+      </p>
+
+      <div class="photo-row photo-row-2">
+        <div class="photo-item">
+          <div class="photo-item-placeholder" style="background:rgba(255,255,255,0.04);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder" style="background:rgba(255,255,255,0.04);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="page-num" style="color:rgba(184,137,42,0.45); border-top-color:rgba(184,137,42,0.2);">12</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА IV — ОТКРЫВАШКА
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-opener">
+      <span class="chapter-number-big">IV</span>
+      <div class="chapter-opener-content">
+        <p class="chapter-opener-num">Глава четвёртая</p>
+        <h2 class="chapter-opener-title">
+          Как Витька<br />стал частью семьи
+        </h2>
+        <p class="chapter-opener-sub">
+          Без приглашения. Без формальностей.<br />Просто — стал.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА IV — ТЕКСТ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner">
+      <p class="chapter-label">Глава IV</p>
+      <div class="gold-rule"></div>
+
+      <p class="drop-cap">
+        Есть разница между человеком, которого приглашают в гости, и человеком,
+        который просто приходит домой. Витька — из вторых.
+      </p>
+
+      <p>
+        В какой-то момент он перестал быть «другом», которого нужно официально
+        приглашать. Он стал своим. Тем, кого дети называют своим. Тем, кому
+        не нужно объяснять, где лежат ложки.
+      </p>
+
+      <p>
+        Дети росли рядом с ним. Он присутствовал в самые важные моменты —
+        не потому что был обязан, а потому что был рядом. Потому что хотел
+        быть рядом.
+      </p>
+
+      <div class="pull-quote">
+        Семья — это не только те, с кем ты живёшь.<br />
+        Это те, кто остаётся.
+      </div>
+
+      <!-- 3 фото -->
+      <div class="photo-row photo-row-3">
+        <div class="photo-item">
+          <div class="photo-item-placeholder">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Семья</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder photo-item-tall">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+      </div>
+      <p class="photo-caption">Праздник. Все вместе. Как всегда.</p>
+
+      <p class="page-num">15</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА IV — ПРОДОЛЖЕНИЕ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner">
+      <p class="chapter-label">Глава IV · продолжение</p>
+      <div class="gold-rule"></div>
+
+      <p>
+        Когда дети были маленькими, они не задавались вопросом, кем им
+        приходится этот громкий весёлый человек. Они просто знали: это Витька.
+        Витька — значит, сейчас будет интересно. Витька — значит, всё в порядке.
+      </p>
+
+      <p>
+        Потом они выросли. И поняли, что таких людей мало. Что умение вот так —
+        просто, без пафоса, без условий — быть частью чужой семьи — это редкость.
+        Это дар.
+      </p>
+
+      <div class="scene">
+        <p>Новый год. Стол накрыт. Все ждут.</p>
+        <p>— Витька едет?</p>
+        <p>— Витька едет.</p>
+        <p>Выдох. Значит, праздник состоится.</p>
+        <p>Именно так и никак иначе.</p>
+      </div>
+
+      <div class="photo-full-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+          <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Фото · все вместе · праздник</span>
+      </div>
+      <p class="photo-caption">Таких вечеров было много. И пусть будет ещё больше.</p>
+
+      <p class="page-num">16</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА V — ОТКРЫВАШКА
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-opener">
+      <span class="chapter-number-big">V</span>
+      <div class="chapter-opener-content">
+        <p class="chapter-opener-num">Глава пятая</p>
+        <h2 class="chapter-opener-title">
+          Настоящий мужик
+        </h2>
+        <p class="chapter-opener-sub">
+          Слово, которое нельзя присвоить самому себе.<br />
+          Только получить от других.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА V — ТЕКСТ
+  ══════════════════════════════════════════ -->
+  <div class="page spread-dark">
+    <div class="page-inner">
+      <p class="chapter-label" style="color:rgba(184,137,42,0.8);">Глава V</p>
+      <div class="gold-rule"></div>
+
+      <p class="drop-cap" style="color:rgba(240,232,212,0.85);">
+        «Настоящий мужик» — это не звание, которое человек присваивает себе
+        сам. Это то, что говорят о нём другие. Тихо, без пафоса, просто
+        констатируя факт.
+      </p>
+
+      <p>
+        О Витьке говорят именно так. Потому что есть критерии, которые
+        не обмануть: как ведёт себя, когда трудно. Что делает, когда
+        не обязан. Как относится к людям, которые не могут ничего дать
+        взамен.
+      </p>
+
+      <p>
+        По всем критериям — Витька.
+      </p>
+
+      <div class="pull-quote" style="border-left-color:var(--gold);">
+        Рядом с ним всегда спокойно.<br />
+        Это не случайность. Это характер.
+      </div>
+
+      <div class="photo-row photo-row-2">
+        <div class="photo-item">
+          <div class="photo-item-placeholder" style="background:rgba(255,255,255,0.04);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder" style="background:rgba(255,255,255,0.04);">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="page-num" style="color:rgba(184,137,42,0.45); border-top-color:rgba(184,137,42,0.2);">18</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ГЛАВА V — ПРОДОЛЖЕНИЕ
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="page-inner">
+      <p class="chapter-label">Глава V · продолжение</p>
+      <div class="gold-rule"></div>
+
+      <p>
+        Когда говорят о Витьке, чаще всего звучат одни и те же слова.
+        Не случайно. Люди не сговариваются — просто видят одно и то же.
+      </p>
+
+      <div class="scene">
+        <p><strong>Надёжный.</strong><br />
+        Это значит: если сказал — сделает. Если пообещал — не забудет.
+        Если нужен — будет.</p>
+
+        <p><strong>Щедрый.</strong><br />
+        Не деньгами — хотя и этим тоже. Временем. Вниманием. Силами.
+        Тем, чего у людей часто меньше, чем денег.</p>
+
+        <p><strong>Свой.</strong><br />
+        Это самое сложное слово. Его не заслужишь специально.
+        Его либо есть, либо нет. У Витьки — есть.</p>
+      </div>
+
+      <div class="photo-full-placeholder">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+          <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Фото · Витька · лучший момент</span>
+      </div>
+
+      <p class="page-num">19</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ЭПИЛОГ — ОТКРЫВАШКА
+  ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="chapter-opener" style="background:var(--paper-deep);">
+      <span class="chapter-number-big" style="font-style:italic; font-size:clamp(80px,15vw,160px);">Эпилог</span>
+      <div class="chapter-opener-content">
+        <p class="chapter-opener-num">Финал</p>
+        <h2 class="chapter-opener-title">
+          39 лет спустя…
+        </h2>
+        <p class="chapter-opener-sub">
+          Некоторые истории не заканчиваются.<br />
+          Они просто продолжаются.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ЭПИЛОГ — ТЕКСТ
+  ══════════════════════════════════════════ -->
+  <div class="page" id="epilogue">
+    <div class="page-inner">
+      <div class="epilogue-header">
+        <p class="chapter-label">Эпилог</p>
+        <div class="gold-rule" style="margin:0 auto 20px;"></div>
+        <h2>39 лет спустя…</h2>
+      </div>
+
+      <p class="drop-cap">
+        Говорят, что настоящих друзей судьба выдаёт человеку поштучно. Не
+        десятками. Не сотнями. Иногда одного хватает на целую жизнь.
+      </p>
+
+      <p>
+        Для нашей семьи таким человеком стал ты.
+      </p>
+
+      <p>
+        Ты давно перестал быть просто другом. Ты стал тем, кого дети называют
+        своим. Тем, кого не нужно приглашать официально. Тем, кто всегда рядом —
+        в праздники и в будни, в радости и в трудностях.
+      </p>
+
+      <div class="pull-quote">
+        Рядом с тобой всегда спокойно.<br />
+        Это не мелочь. Это очень много.
+      </div>
+
+      <p>
+        Спасибо тебе за все годы.
+      </p>
+
+      <p>
+        За смех, который слышно через три двора. За истории, которые мы
+        рассказываем до сих пор. За помощь — без вопросов и без условий.
+        За плюшки в подъезде. За то, что приезжал. За то, что звонил.
+        За то, что был.
+      </p>
+
+      <p>
+        За надёжность, которая стала частью нашей жизни.
+      </p>
+
+      <div class="ornament"><span class="ornament-sym">✦</span></div>
+
+      <p style="font-family:'Playfair Display',serif; font-size:1.15em; font-weight:700; line-height:1.5; text-align:center; color:var(--bordeaux); margin-bottom:16px;">
+        С днём рождения, Витька.
+      </p>
+
+      <p style="text-align:center; line-height:1.9;">
+        Оставайся таким же громким.<br />
+        Таким же настоящим.<br />
+        Таким же человеком, которого невозможно заменить.
+      </p>
+
+      <p style="text-align:center; margin-top:12px; line-height:1.9;">
+        И пусть впереди будет ещё очень много страниц<br />
+        нашей общей истории.
+      </p>
+
+      <div class="ornament" style="margin-top:40px;"><span class="ornament-sym">✦</span></div>
+
+      <p class="page-num">22</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ФОТО-РАЗВОРОТ
+  ══════════════════════════════════════════ -->
+  <div class="page" style="background:var(--paper-dark);">
+    <div class="page-inner">
+      <p style="text-align:center; font-family:'Playfair Display',serif; font-style:italic; font-size:14px; letter-spacing:0.1em; color:var(--gold); margin-bottom:28px;">
+        Фотографии
+      </p>
+
+      <div class="photo-full-placeholder" style="aspect-ratio:3/2; margin-bottom:14px;">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+          <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Главное фото</span>
+      </div>
+
+      <div class="photo-row photo-row-3">
+        <div class="photo-item">
+          <div class="photo-item-placeholder">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder photo-item-tall">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="photo-row photo-row-2" style="margin-top:0;">
+        <div class="photo-item">
+          <div class="photo-item-placeholder">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-item-placeholder">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8892A" stroke-width="1">
+              <rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Фото</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="photo-caption" style="margin-top:18px;">39 лет в лицах, местах и моментах.</p>
+      <p class="page-num">23</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       КОЛОФОН
+  ══════════════════════════════════════════ -->
+  <div class="page" id="colophon">
+    <div class="page-inner">
+      <div class="colophon-mark">✦</div>
+      <p class="colophon-title">Сказ о Витьке-Граммофоне</p>
+      <p class="colophon-year">MMXXV · Великий Новгород — Москва</p>
+      <div class="ornament" style="max-width:200px; margin:0 auto 32px;"><span class="ornament-sym" style="color:var(--gold);">· · ·</span></div>
+      <p class="colophon-note">
+        Эта книга создана с любовью<br />
+        и посвящена человеку,<br />
+        который сделал нашу жизнь<br />
+        громче, теплее и настоящее.
+      </p>
+    </div>
+  </div>
+
 </body>
 </html>
